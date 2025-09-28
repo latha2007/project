@@ -1,0 +1,13 @@
+# File: netlify.toml
+
+[build]
+  # Your frontend files are in the 'public' directory
+  publish = "public"
+  # Your serverless function code is in this directory
+  functions = "netlify/functions"
+
+# This redirects all API calls to your Express server function
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
